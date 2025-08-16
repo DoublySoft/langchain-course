@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "833c7ab2841dbcae864baf39210cbc3ebfe3fadfd03fe50c81edf658dbb8fcd9"
+            "sha256": "51642e400cc8a86696699a26f2d6b72150197e22908797ce7dd115552eba754c"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -404,6 +404,14 @@
             "markers": "python_version >= '3.9'",
             "version": "==1.7.0"
         },
+        "groq": {
+            "hashes": [
+                "sha256:182252e9bf0d696df607c137cbafa851d2c84aaf94bcfe9165c0bc231043490c",
+                "sha256:5e3c7ec9728b7cccf913da982a9b5ebb46dc18a070b35e12a3d6a1e12d6b0f7f"
+            ],
+            "markers": "python_version >= '3.8'",
+            "version": "==0.31.0"
+        },
         "h11": {
             "hashes": [
                 "sha256:4e35b956cf45792e4caa5885e69fba00bdbc6ffafbfa020300e549b208ee5ff1",
@@ -568,6 +576,15 @@
             ],
             "markers": "python_version >= '3.9'",
             "version": "==0.3.74"
+        },
+        "langchain-groq": {
+            "hashes": [
+                "sha256:2e13870534c032fe1facde3a6ab1fb59af6f1e7a2763125ad549d8e403fc9d00",
+                "sha256:4d799aa565f31e51c632f0f20c588f21c5a0e6c6dd2303efaef43351f9b41bd4"
+            ],
+            "index": "pypi",
+            "markers": "python_version >= '3.9'",
+            "version": "==0.3.7"
         },
         "langchain-ollama": {
             "hashes": [
