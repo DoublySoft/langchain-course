@@ -1,5 +1,7 @@
 from langchain_core.prompts import PromptTemplate
 from langchain_openai import ChatOpenAI
+from langchain_ollama import ChatOllama
+from langchain_core.output_parsers import StrOutputParser
 
 information = """
 Elon Reeve Musk (Pretoria, 28 de junio de 1971) es un empresario, inversor, activista político conservador[3]​[4]​ y magnate.[nota 1]​ Es el fundador, consejero delegado e «ingeniero» en jefe de la empresa SpaceX; inversor ángel, director general y arquitecto de productos de Tesla, Inc.; fundador de The Boring Company; y cofundador de Neuralink y OpenAI.[nota 2]​ Además, es el director de tecnología de X Corp.[5]​ Entre enero y mayo de 2025, ejerció como administrador de facto del Departamento de Eficiencia Gubernamental de la Casa Blanca bajo la segunda presidencia de Donald Trump.[6]​[7]​
@@ -14,7 +16,9 @@ Ha sido criticado por hacer declaraciones poco científicas y controvertidas. En
 """
 
 if __name__ == '__main__':
-    print('Hello LangChain!')
+    key = "Mistral"
+
+    print(f'Hello! Running {key}')
 
     summary_template = """
     given the {information} about a person from I want yoi to create:
@@ -24,9 +28,19 @@ if __name__ == '__main__':
 
     summary_prompt_template = PromptTemplate(input_variables=["information"], template=summary_template)
 
-    llm = ChatOpenAI(model="gpt-3.5-turbo", temperature=0)
+    llm = None
 
-    chain = summary_prompt_template | llm
+    if key == "OpenAI":
+        llm = ChatOpenAI(model="gpt-3.5-turbo", temperature=0)
+    elif key == "Ollama":
+        llm = ChatOllama(model="llama3")
+    elif key == "Mistral":
+        llm = ChatOllama(model="mistral")
+    else:
+        raise ValueError("Invalid key")
+
+    chain = summary_prompt_template | llm | StrOutputParser()
+
     res = chain.invoke(input={"information": information})
 
-    print(res.content)
+    print(res)
